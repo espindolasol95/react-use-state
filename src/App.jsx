@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
 
+import React, { useState } from 'react';
+import LanguageButton from './assets/components/LanguageButton';
+import LanguageCard from './assets/components/LanguageCard';
 const languages = [
   {
     id: 1,
@@ -32,3 +34,35 @@ const languages = [
     description: "ReactJS è una libreria JavaScript per costruire interfacce utente, in particolare applicazioni a pagina singola. Consente agli sviluppatori di creare componenti UI riutilizzabili e di gestire efficacemente lo stato dell'applicazione."
   }
 ];
+
+
+function App() {
+    
+  
+  const [selectedLanguage, setSelectedLanguage] = useState(languages [0]);
+  return(
+    
+    <div className='container py-5'>
+        <h1 className='mb-4'>Learn Web Development</h1>
+
+    <div className="mb-4 d-flex flex-wrap gap-2">
+        {languages.map(language => (
+          <LanguageButton
+            key={language.id}
+            language={language}
+            isSelected={selectedLanguage?.id === language.id}
+            onClick={() => setSelectedLanguage(language)}
+          />
+        ))}
+      </div>
+
+      <LanguageCard language={selectedLanguage} />
+    </div>
+  );
+}
+
+
+    
+  
+  
+export default App;
