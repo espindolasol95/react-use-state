@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import LanguageButton from './assets/components/LanguageButton';
 import LanguageCard from './assets/components/LanguageCard';
+import 'bootstrap/dist/css/bootstrap.min.css';
 const languages = [
   {
     id: 1,
